@@ -12,7 +12,7 @@
   --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #77756f;
   --band: rgba(42, 120, 214, .08); --band-edge: rgba(42, 120, 214, .28);
   --series-1: #2a78d6; --series-2: #eb6834; --alarm: #c4302b;
-  --log-1: #1baf7a; --log-2: #52514e; --log-3: #7f56c9;
+  --log-1: #1baf7a; --log-2: #52514e; --log-3: #7f56c9; --log-4: #c2408a;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
@@ -21,7 +21,7 @@
     --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
     --band: rgba(57, 135, 229, .12); --band-edge: rgba(57, 135, 229, .35);
     --series-1: #3987e5; --series-2: #d95926; --alarm: #e66767;
-    --log-1: #199e70; --log-2: #c3c2b7; --log-3: #a68ae6;
+    --log-1: #199e70; --log-2: #c3c2b7; --log-3: #a68ae6; --log-4: #e06aa8;
   }
 }
 :root[data-theme="dark"] {
@@ -30,7 +30,7 @@
   --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
   --band: rgba(57, 135, 229, .12); --band-edge: rgba(57, 135, 229, .35);
   --series-1: #3987e5; --series-2: #d95926; --alarm: #e66767;
-  --log-1: #199e70; --log-2: #c3c2b7; --log-3: #a68ae6;
+  --log-1: #199e70; --log-2: #c3c2b7; --log-3: #a68ae6; --log-4: #e06aa8;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--surface-0); color: var(--text-primary);
@@ -248,11 +248,12 @@ function renderTiles() {
   });
 }
 
-var LOG_STYLES = [   // tank log lines, in LOG_KINDS order: dashed aqua, dotted gray, solid purple
-  { v: '--log-1', dash: [5, 3], cls: '' }, { v: '--log-2', dash: [1.5, 3], cls: 'dot' }, { v: '--log-3', dash: [], cls: 'solid' }];
+var LOG_STYLES = [   // tank log lines, in LOG_KINDS order: dashed aqua, dotted gray, solid purple, long-dashed pink
+  { v: '--log-1', dash: [5, 3], cls: '' }, { v: '--log-2', dash: [1.5, 3], cls: 'dot' }, { v: '--log-3', dash: [], cls: 'solid' },
+  { v: '--log-4', dash: [9, 3], cls: '' }];
 function logStyle(label) {
   var i = Math.max(0, (data.labels || []).indexOf(label)), s = LOG_STYLES[i % LOG_STYLES.length];
-  // tag: first letter of each word, "DI" dropped: DI top-off T, Feeding F, Filter change FC
+  // tag: first letter of each word, "DI" dropped: DI top-off T, Feeding F, Filter change FC, Saltwater top-off ST
   var tag = label.replace(/^DI /, '').split(/\s+/).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
   return { color: css(s.v), dash: s.dash, cls: s.cls, tag: tag };
 }
